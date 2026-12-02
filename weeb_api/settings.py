@@ -65,8 +65,8 @@ CORS_ALLOWED_ORIGINS = config('CORS_ALLOWED_ORIGINS',).split(',')
 CSRF_TRUSTED_ORIGINS = config('CSRF_TRUSTED_ORIGINS',).split(',')
 CORS_ALLOW_CREDENTIALS = True
 
-SESSION_COOKIE_SECURE = False  # True en prod HTTPS
-CSRF_COOKIE_SECURE = False
+SESSION_COOKIE_SECURE = config('SESSION_COOKIE_SECURE', default=not DEBUG, cast=bool)
+CSRF_COOKIE_SECURE = config('CSRF_COOKIE_SECURE', default=not DEBUG, cast=bool)
 
 # Authentication settings
 AUTH_USER_MODEL = "users.CustomUser"
