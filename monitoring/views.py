@@ -1,16 +1,30 @@
 """
 Vues du monitoring.
 
-Cette app ne contient qu'une route de test : elle génère volontairement une
-erreur 500 afin de vérifier que les erreurs remontent bien dans Sentry.
+Cette app contient deux routes de test : 
+1. Elle génère volontairement une erreur 500 afin de vérifier que les erreurs remontent bien dans Sentry.
+2. Elle expose une vue qui renvoie un succès pour s'assurer de la disponibilité de l'application
 """
-import logging
 
+import logging
 from django.conf import settings
 from django.http import Http404
+from django.http import JsonResponse
 
 logger = logging.getLogger(__name__)
 
+# =========================
+# Healthcheck
+# =========================
+
+def health_check(request):
+    """Une vue simple qui renvoie un statut de succès."""
+    return JsonResponse({"status": "ok", "message": "API is healthy"})
+
+
+# =========================
+# Sentry
+# =========================
 
 def sentry_error(request):
     """

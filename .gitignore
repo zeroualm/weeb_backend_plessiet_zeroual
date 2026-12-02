@@ -1,4 +1,4 @@
-# Django #
+﻿# Django #
 *.log
 *.pot
 *.pyc
@@ -39,6 +39,9 @@ wheels/
 # Installer logs 
 pip-log.txt 
 pip-delete-this-directory.txt 
+
+# Pip build artifacts (leftovers from failed/local builds)
+pip-*/
 
 # pyenv 
 .python-version 

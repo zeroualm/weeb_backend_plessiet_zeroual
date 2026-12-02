@@ -1,4 +1,4 @@
-name: CI pour le projet Django
+﻿name: CI pour le projet Django
 
 on:
   push:
@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ["3.15.2"] # On peut tester sur plusieurs versions ici
+        python-version: ["3.13"] # On peut tester sur plusieurs versions ici
 
     steps:
     
